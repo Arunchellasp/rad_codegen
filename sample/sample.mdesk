@@ -1,0 +1,69 @@
+////////////////////////////////
+//~ rjf: Tables
+
+@table(name, str, desc)
+Table1:
+{
+    {A "A" "This is a description of A."}
+    {B "B" "This is a description of B."}
+    {C "C" "This is a description of C."}
+}
+
+@table(name, str)
+Table2:
+{
+    {X "X"}
+    {Y "Y"}
+    {Z "Z"}
+}
+
+@table(name, str)
+Table3:
+{
+    {1 "1"}
+    {2 "2"}
+    {3 "3"}
+}
+
+////////////////////////////////
+//~ rjf: Generators
+
+@table_gen_enum Enum1:
+{
+    @expand(Table1 a)
+        `Enum1_$(a.name),`;
+    `Enum1_COUNT`;
+}
+
+@table_gen_enum Enum2:
+{
+    @expand(Table2 a)
+        `Enum2_$(a.name),`;
+    `Enum2_COUNT`;
+}
+
+@table_gen_enum Enum3:
+{
+    @expand(Table3 a)
+        `Enum3_$(a.name),`;
+    `Enum3_COUNT`;
+}
+
+@table_gen_enum Enum1x2:
+{
+    @expand(Table1 a) @expand(Table2 b)
+        `Enum1x2_$(a.name)_$(b.name),`;
+    `Enum1x2_COUNT`;
+}
+
+@table_gen_data(`char *`) enum1_string_table:
+{
+    @expand(Table1 a)
+        `"$(a.str)",`;
+}
+
+@table_gen_data(`char *`) enum1_desc_table:
+{
+    @expand(Table1 a)
+        `"$(a.desc)",`;
+}
